@@ -114,7 +114,7 @@ const LandingPage = () => {
 
             <Col md={4}>
               <Card className="pg-card h-100 p-3">
-                <Card.Body className="pg-cardd-flex flex-column">
+                <Card.Body className="d-flex flex-column">
                   <Card.Title>Modern Grid</Card.Title>
                   <Card.Text className="text-body-secondary">
                     Structured card layout ideal for showcasing multiple apps and

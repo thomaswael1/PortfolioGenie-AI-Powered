@@ -3,13 +3,23 @@
 } */
 
 .pg-app[data-bs-theme="light"] {
-  background: radial-gradient(circle at top right, #eef2ff 0%, #f8fafc 45%, #ffffff 100%);
+  background: radial-gradient(circle at top right, #edede9 0%, #d6ccc2 45%, #f5ebe0 100%);
   color: #0f172a;
+  --pg-accent: #bc4749;        
+  --pg-accent-hover: #9e3739;  
+  --pg-accent-text: #0f172a;   
+  --pg-card-bg: #d5bdaf;       
+  --pg-card-border: #e2e8f0;   
 }
 
 .pg-app[data-bs-theme="dark"] {
-  background: radial-gradient(circle at top right, #1e1b4b 0%, #0b1120 50%, #090d16 100%);
+  background: radial-gradient(circle at top right, #10002b 0%, #240046 50%, #3c096c 100%);
   color: #f8fafc;
+  --pg-accent: #faa307;        /* لون الكلام الأزرق والزرار في الدارك */
+  --pg-accent-hover: #ffba08;  /* لون الهوفر في الدارك */
+  --pg-accent-text: #f8fafc;   /* لون النص جوه الزرار في الدارك */
+  --pg-card-bg: #111827;       /* لون الكارت في الدارك */
+  --pg-card-border: #1e293b;   /* إطار الكارت في الدارك */
 }
 
 body {
@@ -22,72 +32,115 @@ h1, h2, h3, h4, .navbar-brand {
   letter-spacing: -0.02em;
 }
 
-.btn {
-  transition: transform 0.2s ease, background-color 0.2s ease,
-              color 0.2s ease, box-shadow 0.2s ease;
+.pg-app .pg-card {
+  background-color: var(--pg-card-bg);
+  border: 1px solid var(--pg-card-border);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-#hero .btn {
-  padding: 0.65rem 1.4rem;
-  border-radius: 10px;
-  font-weight: 600;
-  border-width: 1.5px;
+.pg-app .pg-accent-text {
+  color: var(--pg-accent) !important;
+  transition: color 0.2s ease;
 }
 
-#hero .btn:hover {
-  transform: translateY(-2px);
+.pg-app .pg-accent-text:hover {
+  color: var(--pg-accent-hover) !important;
 }
 
-#hero .btn-primary {
-  --bs-btn-color: #fff;
-  --bs-btn-bg: #6366f1;
-  --bs-btn-border-color: #6366f1;
-  --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: #4f46e5;
-  --bs-btn-hover-border-color: #4f46e5;
-  --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: #4338ca;
-  --bs-btn-active-border-color: #4338ca;
-  box-shadow: 0 6px 16px rgba(99, 102, 241, 0.3);
+.pg-app .pg-btn-accent,
+.pg-app .btn-primary {
+  background-color: var(--pg-accent);
+  border-color: var(--pg-accent);
+  color: var(--pg-accent-text);
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-#hero .btn-outline-secondary {
-  --bs-btn-color: currentColor;
-  --bs-btn-border-color: currentColor;
-  --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: #6366f1;
-  --bs-btn-hover-border-color: #6366f1;
-  --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: #4f46e5;
-  --bs-btn-active-border-color: #4f46e5;
+.pg-app .pg-btn-accent:hover,
+.pg-app .btn-primary:hover {
+  background-color: var(--pg-accent-hover);
+  border-color: var(--pg-accent-hover);
+  color: var(--pg-accent-text);
 }
 
-.pg-nav-cta {
-  --bs-btn-color: #fff;
-  --bs-btn-bg: #6366f1;
-  --bs-btn-border-color: #6366f1;
-  --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: #4f46e5;
-  --bs-btn-hover-border-color: #4f46e5;
-  --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: #4338ca;
-  --bs-btn-active-border-color: #4338ca;
+pg-app .pg-card .btn,
+.pg-app .pg-card a.btn,
+.pg-app #templates .btn,
+.pg-app #templates a.btn,
+.pg-app .pg-template-btn {
+  --bs-btn-bg: var(--pg-accent);
+  --bs-btn-border-color: var(--pg-accent);
+  --bs-btn-color: var(--pg-accent-text);
+  --bs-btn-hover-bg: var(--pg-accent-hover);
+  --bs-btn-hover-border-color: var(--pg-accent-hover);
+  --bs-btn-hover-color: var(--pg-accent-text);
+  --bs-btn-active-bg: var(--pg-accent-hover);
+  --bs-btn-active-border-color: var(--pg-accent-hover);
+  --bs-btn-active-color: var(--pg-accent-text);
 
-  padding: 0.4rem 1rem;
-  border-radius: 10px;
-  font-weight: 600;
-  box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
-  transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+  background-color: var(--pg-accent) !important;
+  border-color: var(--pg-accent) !important;
+  color: var(--pg-accent-text) !important;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
 
-.pg-nav-cta:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 8px 18px rgba(99, 102, 241, 0.4);
+.pg-app .pg-card .btn:hover,
+.pg-app .pg-card a.btn:hover,
+.pg-app #templates .btn:hover,
+.pg-app #templates a.btn:hover,
+.pg-app .pg-template-btn:hover {
+  background-color: var(--pg-accent-hover) !important;
+  border-color: var(--pg-accent-hover) !important;
+  color: var(--pg-accent-text) !important;
 }
 
-@media (max-width: 767.98px) {
-  .pg-nav-cta {
-    width: 100%;
-    text-align: center;
-  }
+.pg-app nav a,
+.pg-app footer a,
+.pg-app .navbar-brand,
+.pg-app .nav-link,
+.pg-app footer .fw-bold,
+.pg-app footer span:first-child {
+  color: var(--pg-accent) !important;
+  transition: color 0.2s ease;
+}
+
+.pg-app nav a:hover,
+.pg-app footer a:hover,
+.pg-app .navbar-brand:hover,
+.pg-app .nav-link:hover {
+  color: var(--pg-accent-hover) !important;
+}
+
+.pg-app nav .btn,
+.pg-app .navbar .btn {
+  --bs-btn-bg: var(--pg-accent);
+  --bs-btn-border-color: var(--pg-accent);
+  --bs-btn-color: var(--pg-accent-text);
+  --bs-btn-hover-bg: var(--pg-accent-hover);
+  --bs-btn-hover-border-color: var(--pg-accent-hover);
+  --bs-btn-hover-color: var(--pg-accent-text);
+  --bs-btn-active-bg: var(--pg-accent-hover);
+  --bs-btn-active-border-color: var(--pg-accent-hover);
+  --bs-btn-active-color: var(--pg-accent-text);
+
+  background-color: var(--pg-accent) !important;
+  border-color: var(--pg-accent) !important;
+  color: var(--pg-accent-text) !important;
+  transition: transform 0.2s ease, background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+
+.pg-app nav .btn:hover,
+.pg-app .navbar .btn:hover {
+  background-color: var(--pg-accent-hover) !important;
+  border-color: var(--pg-accent-hover) !important;
+  color: var(--pg-accent-text) !important;
+}
+
+.pg-app #hero .btn-outline-secondary {
+  color: var(--pg-accent) !important;
+  border-color: var(--pg-accent) !important;
+}
+
+.pg-app #hero .btn-outline-secondary:hover {
+  background-color: var(--pg-accent) !important;
+  color: var(--pg-accent-text) !important;
 }
